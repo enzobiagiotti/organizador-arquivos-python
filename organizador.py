@@ -4,6 +4,7 @@ import argparse
 
 IMAGENS = {"jpg", "jpeg", "png", "gif", "webp"}
 TEXTOS = {"txt", "pdf", "docx", "md"}
+ESTE_SCRIPT = os.path.abspath(__file__)
 
 
 def organizar_pasta(base_path: str, dry_run: bool = False, quiet: bool = False) -> None:
@@ -31,10 +32,10 @@ def organizar_pasta(base_path: str, dry_run: bool = False, quiet: bool = False) 
             contagem["ignorados"] += 1
             continue
 
-        # (Opcional) ignora o próprio script se você quiser
-        # if nome.endswith(".py"):
-        #     contagem["ignorados"] += 1
-        #     continue
+        # Ignora o próprio script (senão ele se move para outros/)
+        if os.path.abspath(origem) == ESTE_SCRIPT:
+            contagem["ignorados"] += 1
+            continue
 
         # Extensão
         partes = nome.lower().rsplit(".", 1)
